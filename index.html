@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2a160d">
+  <meta name="description" content="कृष्णा आणि राजेश्री यांच्या शुभविवाहाचे सस्नेह निमंत्रण.">
+  <title>कृष्णा ♥ राजेश्री | शुभविवाह</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="petals" aria-hidden="true" id="petals"></div>
+
+  <header class="topbar">
+    <a class="monogram" href="#home" aria-label="मुख्यपृष्ठ">क <span>♥</span> र</a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="true">
+      <span class="music-icon">♫</span><span id="musicLabel">संगीत सुरू करा</span>
+      
+    </button>
+  </header>
+ <audio id="weddingMusic" src="music/music.m4a" autoplay loop preload="auto"> </audio>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="door-scene" id="doorScene" aria-hidden="true">
+        <div class="door door-left"><div class="door-pattern"></div><span class="door-handle"></span></div>
+        <div class="door door-right"><div class="door-pattern"></div><span class="door-handle"></span></div>
+        <div class="door-light"></div>
+      </div>
+      <div class="hero-content">
+        <img  class="eyebrow reveal" src="images/gallery/ganpati.png" alt="" width="250px">
+        <p class="eyebrow reveal">॥ श्री गणेशाय नमः ॥</p>
+        <div class="ornament reveal">✦ ❖ ✦</div>
+        <p class="invitation-line reveal">शुभमंगल सावधान!</p>
+        <h1 class="couple-names reveal"><span>कृष्णा</span><i>卐</i><span>राजेश्री</span></h1>
+        <p class="hero-subtitle reveal">दोन मनांचा… एका सुंदर प्रवासाचा शुभारंभ</p>
+        <a class="gold-button reveal" href="#invitation">आमंत्रण पाहा <span>↓</span></a>
+      </div>
+      <div class="scroll-hint">खाली स्क्रोल करा <span>⌄</span></div>
+    </section>
+
+    <!-- <section class="section invitation-section" id="invitation">
+      <div class="section-frame">
+        <p class="eyebrow">सस्नेह निमंत्रण</p>
+        <div class="flourish">❧</div>
+        <h2>आमच्या आनंदात सहभागी व्हा!</h2>
+        <p class="body-copy">ईश्वराच्या आशीर्वादाने आणि आप्तस्वकीयांच्या प्रेमाने<br>आमच्या आयुष्यातील नव्या पर्वाची सुरुवात होत आहे.</p>
+        <p class="body-copy">या मंगलमय क्षणी आपली उपस्थिती आणि शुभाशीर्वाद<br>आमच्यासाठी अनमोल ठरतील.</p>
+        <div class="scroll-wrap" id="scrollWrap">
+          <div class="scroll-rod rod-top"></div>
+          <article class="parchment">
+            <span class="scroll-corner top-left">❧</span><span class="scroll-corner top-right">❧</span>
+            <p class="scroll-label">शुभविवाह सोहळा</p>
+            <h3>कृष्णा <span>♥</span> राजेश्री</h3>
+            <div class="thin-rule"></div>
+            <p class="date-caption">विवाहाची तारीख</p>
+            <p class="date-value" id="weddingDate">तारीख लवकरच जाहीर होईल</p>
+            <p class="time-value" id="weddingTime">मुहूर्त : वेळ लवकरच जाहीर होईल</p>
+            <div class="thin-rule"></div>
+            <p class="venue-caption">स्थळ</p>
+            <p class="venue-name" id="venueName">विवाहस्थळ लवकरच जाहीर होईल</p>
+            <p class="venue-address" id="venueAddress">पत्ता येथे अपडेट केला जाईल</p>
+            <span class="scroll-corner bottom-left">❧</span><span class="scroll-corner bottom-right">❧</span>
+          </article>
+          <div class="scroll-rod rod-bottom"></div>
+        </div>
+        <p class="edit-note">तारीख, मुहूर्त आणि स्थळाची माहिती लवकरच येथे अपडेट केली जाईल.</p>
+      </div>
+    </section> -->
+
+
+  <!-- <section class="section invitation-section" id="invitation">
+    <div class="section-frame">
+      <div class="scroll-wrap" id="scrollWrap">
+  
+        <div class="scroll-rod rod-top"></div>
+  
+        <div class="scroll-control" id="scrollControl" role="button" tabindex="0" aria-expanded="false"
+          aria-label="विवाहाचे निमंत्रण उघडा">
+  
+          <div class="closed-scroll" id="closedScroll">
+            <span>❧</span>
+            <strong>आमचे शुभविवाह निमंत्रण</strong>
+            <span>उघडण्यासाठी येथे स्पर्श करा</span>
+            <span class="pull-arrow">↓</span>
+          </div>
+  
+        </div>
+  
+        <article class="parchment" id="parchment">
+  
+          <span class="scroll-corner top-left">❧</span>
+          <span class="scroll-corner top-right">❧</span>
+  
+          <p class="scroll-label">शुभविवाह सोहळा</p>
+  
+          <h3>कृष्णा <span>♥</span> राजेश्री</h3>
+  
+          <div class="thin-rule"></div>
+  
+          <p class="date-caption">विवाहाची तारीख</p>
+          <p class="date-value" id="weddingDate">११ फेब्रुवारी २०२७</p>
+  
+          <p class="time-value" id="weddingTime">
+            मुहूर्त : वेळ लवकरच जाहीर होईल
+          </p>
+  
+          <div class="thin-rule"></div>
+  
+          <p class="venue-caption">स्थळ</p>
+          <p class="venue-name" id="venueName">
+            विवाहस्थळ लवकरच जाहीर होईल
+          </p>
+  
+          <p class="venue-address" id="venueAddress">
+            पत्ता येथे अपडेट केला जाईल
+          </p>
+  
+          <span class="scroll-corner bottom-left">❧</span>
+          <span class="scroll-corner bottom-right">❧</span>
+  
+          <button type="button" class="close-scroll" id="closeScroll">
+            ↑ निमंत्रण बंद करा
+          </button>
+  
+        </article>
+  
+        <div class="scroll-rod rod-bottom"></div>
+  
+      </div>
+  
+    </div>
+  </section> -->
+   
+  
+ <section class="section invitation-section" id="invitation">
+  <div class="traditional-card invite-redesign">
+
+    <header class="invite-head">
+      <span class="invite-ganesh" aria-hidden="true">🕉️</span>
+      <p>॥ श्री गणेशाय नमः ॥</p>
+      <div class="invite-ornament">✦ ❖ ✦</div>
+     
+      <h2>शुभविवाह</h2>
+      <p>सस्नेह निमंत्रण</p>
+    </header>
+
+    <div class="invite-couple">
+     
+
+      <div class="invite-person">
+        <p>चि.</p>
+        <h3 id="groomName">कृष्णा</h3>
+        <p id="groomFamily">श्री.कचरू लक्ष्मणराव  पवार यांचे कनिष्ठ चिरंजीव</p>
+        <p id="groomFamily">रा .अर्धमसला  ता.गेवराई जि.बीड</p>
+      </div>
+      <span class="invite-heart" aria-hidden="true">卐</span>
+
+       <div class="invite-person">
+        <p>चि.सौ.का</p>
+        <h3 id="brideName">राजेश्री</h3>
+        <p id="brideFamily">श्री.सुंदरराव विष्णू चव्हाण यांची कन्या</p>
+        <p id="brideFamily">रा.आम्ला (वाहेगाव) ता.गेवराई जि.बीड</p>
+      </div>
+    </div>
+
+    <p class="invite-message">
+      ईश्वराच्या आशीर्वादाने आणि आप्तस्वकीयांच्या प्रेमाने
+      आमच्या आयुष्यातील नव्या पर्वाची सुरुवात होत आहे.
+      या मंगलमय क्षणी आपली उपस्थिती आणि शुभाशीर्वाद अपेक्षित आहेत.
+    </p>
+
+    <div class="invite-main">
+      <div class="invite-photo">
+        <img
+          src="images/gallery/kkp1.jpeg"
+          alt="कृष्णा आणि राजेश्री"
+          onerror="this.style.display='none';this.parentElement.classList.add('no-photo')"
+        >
+        <div class="invite-photo-fallback" aria-hidden="true">
+          <span>卐</span>
+          <p>कृष्णा आणि राजेश्री</p>
+        </div>
+      </div>
+
+      <div class="invite-event">
+        <div class="invite-event-item">
+          <span>विवाहाची तारीख</span>
+          <strong id="weddingDate">११ फेब्रुवारी २०२७</strong>
+        </div>
+
+        <div class="invite-event-item">
+          <span>विवाह मुहूर्त</span>
+          <strong id="weddingTime">मुहूर्त लवकरच जाहीर होईल</strong>
+        </div>
+
+        <div class="invite-event-item">
+          <span>विवाह स्थळ</span>
+          <strong id="venueName">विवाहस्थळ लवकरच जाहीर होईल</strong>
+          <small id="venueAddress">पत्ता येथे अपडेट केला जाईल</small>
+        </div>
+      </div>
+    </div>
+
+    <footer class="invite-footer">
+      <div class="invite-ornament">✦ ❖ ✦</div>
+      <p>सप्रेम निमंत्रक</p>
+      <h3>समस्त पवार परिवार</h3>
+      <p>आपली उपस्थिती आणि शुभाशीर्वाद अपेक्षित!</p>
+    </footer>
+
+  </div>
+</section> 
+
+
+
+
+
+
+  <section class="section countdown-section">
+      <p class="eyebrow">आनंदाचे क्षण जवळ येत आहेत</p>
+      <h2>आपली भेट होईपर्यंत…</h2>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">--</strong><span>दिवस</span></div>
+        <div><strong id="hours">--</strong><span>तास</span></div>
+        <div><strong id="minutes">--</strong><span>मिनिटे</span></div>
+        <div><strong id="seconds">--</strong><span>सेकंद</span></div>
+      </div>
+      <p class="countdown-note" id="countdownNote">विवाहाची तारीख निश्चित झाल्यावर काउंटडाउन सुरू होईल.</p>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <!-- <p class="eyebrow">छायाचित्रे</p>
+      <h2>आमचे फोटो</h2>
+      <p class="body-copy">काही निवडक छायाचित्रे.</p> -->
+      <div class="gallery-grid">
+        <figure class="photo-card photo-tall"><img src="images/gallery/kr1.jpeg" alt="कृष्णा आणि राजेश्री यांचा फोटो" onerror="this.parentElement.classList.add('photo-placeholder');this.style.display='none'"><figcaption></figcaption><span class="placeholder-text">तुमचा Couple Photo येथे जोडा</span></figure>
+        <figure class="photo-card"><img src="images/gallery/kr2.jpeg" alt="आठवण २" onerror="this.parentElement.classList.add('photo-placeholder');this.style.display='none'"><figcaption></figcaption><span class="placeholder-text">Photo 2 येथे जोडा</span></figure>
+        <figure class="photo-card"><img src="images/gallery/kr3.jpeg" alt="आठवण ३" onerror="this.parentElement.classList.add('photo-placeholder');this.style.display='none'"><figcaption></figcaption><span class="placeholder-text">Photo 3 येथे जोडा</span></figure>
+      </div>
+    </section>
+
+    <section class="section venue-section" id="venue">
+      <div class="venue-card">
+        <p class="eyebrow">आपली उपस्थिती आम्हाला आनंद देईल</p>
+        <h2>विवाहस्थळ</h2>
+        <!-- <div class="map-symbol">⌖</div> -->
+        <h3 id="venueName2"></h3>
+        <p id="venueAddress2"></p>
+        <a class="gold-button map-button" id="mapLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Google Maps वर पाहा ↗</a>
+        <p class="map-note">स्थळाचा Google Maps लिंक नंतर सहज बदलता येईल.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="ornament">✦ ❖ ✦</div>
+      <p>आपली उपस्थिती आणि शुभाशीर्वाद अपेक्षित!</p>
+      <h2>कृष्णा <span>卐</span> राजेश्री</h2>
+      <small>सप्रेम निमंत्रक : पवार परिवार</small>
+    </section>
+  </main>
+
+  <!-- <footer>प्रेमाने तयार केलेले एक डिजिटल निमंत्रण ✦</footer> -->
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
