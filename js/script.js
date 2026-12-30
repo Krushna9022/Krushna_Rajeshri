@@ -10,6 +10,33 @@
   window.addEventListener('load', () => {
     setTimeout(() => {
       hero?.classList.add('opened');
+
+      // Start the wedding music with the door reveal when the browser allows it.
+      const weddingMusic = document.getElementById('weddingMusic');
+      const musicToggle = document.getElementById('musicToggle');
+      const musicLabel = document.getElementById('musicLabel');
+
+      weddingMusic?.play().then(() => {
+        musicToggle?.setAttribute('aria-pressed', 'true');
+        musicToggle?.setAttribute('aria-label', 'संगीत बंद करा');
+        if (musicLabel) musicLabel.textContent = 'संगीत बंद करा';
+      }).catch(() => {
+        // Resume on the visitor's first page interaction when autoplay is blocked.
+        if (!weddingMusic) return;
+
+        const resumeAfterInteraction = () => {
+          weddingMusic.play().then(() => {
+            musicToggle?.setAttribute('aria-pressed', 'true');
+            musicToggle?.setAttribute('aria-label', 'संगीत बंद करा');
+            if (musicLabel) musicLabel.textContent = 'संगीत बंद करा';
+            document.removeEventListener('pointerdown', resumeAfterInteraction, true);
+            document.removeEventListener('keydown', resumeAfterInteraction, true);
+          }).catch(() => {});
+        };
+
+        document.addEventListener('pointerdown', resumeAfterInteraction, true);
+        document.addEventListener('keydown', resumeAfterInteraction, true);
+      });
     }, reducedMotion ? 0 : 500);
   });
 
@@ -298,5 +325,71 @@ if (weddingCard) {
   }
 }
 
+// Subtle 3D tilt for the hero and featured cards.
+if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const heroContent = document.querySelector('.hero-content');
+  const heroScene = document.querySelector('.hero');
+  const tiltTargets = document.querySelectorAll(
+    '.traditional-card.invite-redesign.visible, .photo-card.visible, .venue-card.visible, .countdown > div'
+  );
+
+  const resetTilt = element => {
+    element.style.setProperty('--tilt-x', '0deg');
+    element.style.setProperty('--tilt-y', '0deg');
+  };
+
+  if (heroScene && heroContent) {
+    heroScene.addEventListener('pointermove', event => {
+      if (!heroScene.classList.contains('opened')) return;
+
+      const rect = heroScene.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+
+      heroContent.style.setProperty('--tilt-x', `${(-y * 5).toFixed(2)}deg`);
+      heroContent.style.setProperty('--tilt-y', `${(x * 7).toFixed(2)}deg`);
+    });
+
+    heroScene.addEventListener('pointerleave', () => resetTilt(heroContent));
+  }
+
+  const addTilt = element => {
+    element.classList.add('three-d-tilt');
+
+    element.addEventListener('pointermove', event => {
+      const rect = element.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+
+      element.style.setProperty('--tilt-x', `${(-y * 4).toFixed(2)}deg`);
+      element.style.setProperty('--tilt-y', `${(x * 5).toFixed(2)}deg`);
+    });
+
+    element.addEventListener('pointerleave', () => resetTilt(element));
+  };
+
+  tiltTargets.forEach(addTilt);
+
+  const tiltObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          addTilt(entry.target);
+          tiltObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .15 })
+    : null;
+
+  if (tiltObserver) {
+    document.querySelectorAll(
+      '.traditional-card.invite-redesign, .photo-card, .venue-card, .countdown > div'
+    ).forEach(element => {
+      if (!element.classList.contains('three-d-tilt')) {
+        tiltObserver.observe(element);
+      }
+    });
+  }
+}
 
 })();

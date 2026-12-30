@@ -1388,6 +1388,55 @@ body {
   }
 }
 
+/* Final polish: solid gold doors and a richer invitation card */
+.door-scene { opacity:1 !important; }
+.door {
+  background:linear-gradient(90deg,#6f431b 0%,#d9ae55 18%,#f2d77d 48%,#c28a35 78%,#704019 100%) !important;
+  border-color:#f5dc91 !important;
+  box-shadow:inset 0 0 0 8px #75461b,inset 0 0 0 11px #f6df9c,inset 0 0 55px #5b300d88,0 0 25px #160a0880 !important;
+}
+.door-pattern {
+  border-color:#f8df9a;
+  outline-color:#a66e23;
+  background:repeating-linear-gradient(45deg,transparent 0 18px,#fff2c326 19px 20px),linear-gradient(135deg,#c28a3520,#fff0b51c);
+}
+.door-pattern::before,.door-pattern::after { color:#fff0b4; text-shadow:0 2px 4px #713b0c,0 0 22px #ffe89b; }
+.door-handle { width:17px; height:17px; background:radial-gradient(circle at 35% 30%,#fff5c8,#d39b3b 65%,#704015); box-shadow:0 0 0 3px #704015,0 0 12px #ffe7a0; }
+
+.traditional-card.invite-redesign {
+  border:2px solid #c49a4b;
+  outline:1px solid #f0d68d99;
+  background:radial-gradient(ellipse at 50% 0,#fff9df 0,#fff4d5 45%,#f1d99d 100%) !important;
+  box-shadow:0 28px 90px #150b0890,inset 0 0 0 7px #fff8e8,inset 0 0 0 8px #bd904044 !important;
+}
+.traditional-card.invite-redesign::before { inset:16px; border:1px solid #bd8e3b99; }
+.invite-head { padding-bottom:26px; border-bottom:1px solid #bc914c88; }
+.invite-head h2,.invite-person h3,.invite-footer h3 { color:#8a4026; }
+.invite-couple { border-color:#b68a42; background:linear-gradient(90deg,transparent,#d5ac5740,transparent); }
+.invite-event-item { border:1px solid #c49a4b; background:linear-gradient(145deg,#fffdf4,#f2dcaa); box-shadow:0 8px 22px #6c43151c,inset 0 0 0 3px #fff9e4; }
+.invite-footer { border-color:#bd914b; }
+
+@media (max-width:700px) {
+  .traditional-card.invite-redesign {
+    width:100%;
+    padding:38px 24px;
+    border-width:2px;
+    outline-offset:4px;
+    background:radial-gradient(ellipse at 50% 0,#fffbe9,#f8e8bf 65%,#eed49a) !important;
+    box-shadow:0 18px 50px #150b0870,inset 0 0 0 5px #fff9e8,inset 0 0 0 6px #bd904055 !important;
+  }
+  .traditional-card.invite-redesign::before { inset:11px; }
+  .invite-head { padding-bottom:20px; }
+  .invite-couple { padding:21px 8px; }
+  .invite-event { gap:13px; }
+  .invite-event-item { padding:18px 13px; }
+  .invite-footer { margin-top:25px; }
+}
+
+@media (max-width:380px) {
+  .traditional-card.invite-redesign { padding:32px 18px; }
+}
+
 /* Photo-led, responsive wedding experience */
 :root { --deep:#211714; --wine:#642d36; --cream:#fbf5ea; --muted:#d9c9b4; --gold:#d8b66a; --gold-light:#f5df9f; }
 body { background:#211714; color:var(--cream); font-family:'DM Sans','Tiro Devanagari Marathi',sans-serif; }
@@ -2068,5 +2117,210 @@ body { background:#211714; color:var(--cream); font-family:'DM Sans','Tiro Devan
   .invite-redesign::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* =========================================
+   3D DEPTH AND INTERACTIVE APPEARANCE
+========================================= */
+
+:root {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+}
+
+.hero {
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
+}
+
+.door-scene {
+  transform-style: preserve-3d;
+}
+
+.door {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.door-left {
+  box-shadow:
+    inset -35px 0 45px rgba(72, 36, 10, .32),
+    18px 0 35px rgba(10, 5, 3, .38);
+}
+
+.door-right {
+  box-shadow:
+    inset 35px 0 45px rgba(72, 36, 10, .32),
+    -18px 0 35px rgba(10, 5, 3, .38);
+}
+
+.hero.opened .door-left {
+  transform:
+    translateZ(-55px)
+    rotateY(-112deg);
+}
+
+.hero.opened .door-right {
+  transform:
+    translateZ(-55px)
+    rotateY(112deg);
+}
+
+.hero.opened .hero-content {
+  transform:
+    perspective(1100px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y))
+    translateZ(18px);
+  transform-style: preserve-3d;
+  transition:
+    opacity 1.5s ease 1.8s,
+    transform .12s ease-out;
+  will-change: transform;
+}
+
+.hero.opened .hero-content .reveal {
+  transform: translateZ(22px);
+  text-shadow: 0 12px 28px rgba(16, 7, 4, .38);
+}
+
+.hero.opened .couple-names {
+  transform: translateZ(42px);
+  text-shadow:
+    0 5px 0 rgba(111, 69, 35, .22),
+    0 18px 35px rgba(16, 7, 4, .48);
+}
+
+.hero.opened .gold-button {
+  transform: translateZ(55px);
+  box-shadow:
+    0 8px 0 rgba(122, 79, 30, .45),
+    0 18px 32px rgba(16, 7, 4, .34);
+}
+
+.traditional-card.invite-redesign,
+.photo-card,
+.venue-card,
+.countdown > div {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.traditional-card.invite-redesign.visible {
+  animation: invitation-3d-reveal 1.25s cubic-bezier(.16, .78, .24, 1) both;
+  transform:
+    perspective(1400px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y))
+    translateZ(0);
+}
+
+.photo-card.visible,
+.venue-card.visible {
+  transform:
+    perspective(1200px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y))
+    translateY(0)
+    translateZ(0);
+}
+
+.countdown > div {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
+  transition:
+    transform .18s ease-out,
+    box-shadow .35s ease;
+}
+
+.invite-photo,
+.invite-event-item,
+.gold-button,
+.monogram,
+.music-toggle {
+  transform-style: preserve-3d;
+  transition:
+    transform .25s ease,
+    box-shadow .35s ease;
+}
+
+.invite-photo:hover,
+.invite-event-item:hover {
+  transform:
+    perspective(900px)
+    translateZ(12px)
+    translateY(-5px);
+}
+
+.gold-button:hover,
+.monogram:hover,
+.music-toggle:hover {
+  transform:
+    perspective(900px)
+    translateZ(10px)
+    translateY(-3px);
+}
+
+@keyframes invitation-3d-reveal {
+  0% {
+    opacity: 0;
+    transform:
+      perspective(1400px)
+      translateY(70px)
+      rotateX(13deg)
+      rotateZ(-.35deg)
+      translateZ(-180px);
+  }
+  65% {
+    opacity: 1;
+    transform:
+      perspective(1400px)
+      translateY(-8px)
+      rotateX(-2deg)
+      rotateZ(.15deg)
+      translateZ(24px);
+  }
+  100% {
+    opacity: 1;
+    transform:
+      perspective(1400px)
+      translateY(0)
+      rotateX(0)
+      rotateZ(0)
+      translateZ(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .three-d-tilt {
+    transform:
+      perspective(1200px)
+      rotateX(var(--tilt-x))
+      rotateY(var(--tilt-y));
+  }
+}
+
+@media (max-width: 720px) {
+  .hero.opened .door-left {
+    transform: translateZ(-30px) rotateY(-108deg);
+  }
+
+  .hero.opened .door-right {
+    transform: translateZ(-30px) rotateY(108deg);
+  }
+
+  .hero.opened .hero-content {
+    transform: translateZ(8px);
+  }
+
+  .traditional-card.invite-redesign.visible,
+  .photo-card.visible,
+  .venue-card.visible,
+  .countdown > div {
+    transform: none;
   }
 }
