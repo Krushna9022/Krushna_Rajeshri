@@ -145,14 +145,16 @@ if (music && toggle && label) {
 
         await music.play();
 
-        toggle.setAttribute('aria-pressed', 'false');
+        toggle.setAttribute('aria-pressed', 'true');
+        toggle.setAttribute('aria-label', 'संगीत बंद करा');
         label.textContent = 'संगीत बंद करा';
 
       } else {
 
         music.pause();
 
-        toggle.setAttribute('aria-pressed', 'true');
+        toggle.setAttribute('aria-pressed', 'false');
+        toggle.setAttribute('aria-label', 'संगीत सुरू करा');
         label.textContent = 'संगीत सुरू करा';
 
       }
@@ -160,6 +162,7 @@ if (music && toggle && label) {
     } catch (error) {
 
       label.textContent = 'संगीत सुरू झाले नाही';
+      toggle.setAttribute('aria-label', 'संगीत सुरू करा');
       console.error('Music playback error:', error);
 
     }
@@ -168,6 +171,7 @@ if (music && toggle && label) {
 
   music.addEventListener('ended', () => {
     toggle.setAttribute('aria-pressed', 'false');
+    toggle.setAttribute('aria-label', 'संगीत सुरू करा');
     label.textContent = 'संगीत सुरू करा';
   });
 
